@@ -1,0 +1,170 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "Reality Composer Pro Version 2.0 (448.120.2)"
+    }
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+reorder rootPrims = ["Root", "ClearMaterial", "TargetMaterial"]
+
+def Xform "Root"
+{
+    def Cube "Cube" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        reorder nameChildren = ["SmoothBlackPULeather", "DefaultMaterial"]
+        rel material:binding = </Root/Cube/SmoothBlackPULeather> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double size = 0.2
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (100, 0.01, 100)
+        float3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Sphere "Sphere" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </ClearMaterial> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double radius = 0.1
+        float3 xformOp:scale = (14, 14, 14)
+        float3 xformOp:translate = (0, 3.8, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Sphere "Sphere_1" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </ClearMaterial> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double radius = 0.1
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (14, 14, 14)
+        float3 xformOp:translate = (5, 3.8, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Sphere "Sphere_2" (
+        active = true
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </ClearMaterial> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double radius = 0.1
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (14, 14, 14)
+        float3 xformOp:translate = (10, 3.8, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Sphere "Sphere_3" (
+        active = true
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </TargetMaterial> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double radius = 0.1
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (14, 14, 14)
+        float3 xformOp:translate = (-5, 3.8, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Sphere "Sphere_4" (
+        active = true
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </ClearMaterial> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double radius = 0.1
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (14, 14, 14)
+        float3 xformOp:translate = (-10, 3.8, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Cube "Cube_1" (
+        active = true
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Root/Cube_1/DefaultMaterial>
+        double size = 1
+        float3 xformOp:scale = (2, 1, 1)
+        float3 xformOp:translate = (0, 0.6240239, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Material "DefaultMaterial"
+        {
+            token outputs:mtlx:surface
+            token outputs:realitykit:vertex
+            prepend token outputs:surface.connect = </Root/Cube_1/DefaultMaterial/DefaultSurfaceShader.outputs:surface>
+
+            def Shader "DefaultSurfaceShader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.999996, 1, 1) (
+                    colorSpace = "srgb_texture"
+                )
+                float inputs:roughness = 0.75
+                token outputs:surface
+            }
+        }
+    }
+}
+
+def Material "ClearMaterial"
+{
+    token outputs:mtlx:surface
+    token outputs:realitykit:vertex
+    token outputs:surface.connect = </ClearMaterial/DefaultSurfaceShader.outputs:surface>
+
+    def Shader "DefaultSurfaceShader"
+    {
+        uniform token info:id = "UsdPreviewSurface"
+        float inputs:clearcoat = 0.5
+        color3f inputs:diffuseColor = (0, 0.9914394, 1) (
+            colorSpace = "srgb_texture"
+        )
+        token outputs:surface
+    }
+}
+
+def Material "TargetMaterial"
+{
+    token outputs:mtlx:surface
+    token outputs:realitykit:vertex
+    token outputs:surface.connect = </TargetMaterial/DefaultSurfaceShader.outputs:surface>
+    float2 ui:nodegraph:node:pos = (32.36331, 471.47977)
+    int ui:nodegraph:node:stackingOrder = 1
+
+    def Shader "DefaultSurfaceShader"
+    {
+        uniform token info:id = "UsdPreviewSurface"
+        float inputs:clearcoat = 0.5
+        color3f inputs:diffuseColor = (1, 0.14913142, 0) (
+            colorSpace = "srgb_texture"
+        )
+        float inputs:metallic = 0.5
+        float inputs:opacity = 1
+        float inputs:roughness = 0.75
+        token outputs:surface
+    }
+}
+
