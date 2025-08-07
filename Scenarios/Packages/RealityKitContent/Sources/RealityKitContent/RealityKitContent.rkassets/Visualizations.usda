@@ -1,0 +1,188 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "Reality Composer Pro Version 2.0 (448.120.2)"
+    }
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Root"
+{
+    reorder nameChildren = ["VisibleCube", "HiddenCube", "Material2", "Material3", "Material1", "WallMaterial1", "WallMaterial2", "WallMaterial3", "Wall"]
+    def Cube "VisibleCube" (
+        active = true
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Root/Material3> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double size = 0.2
+        float3 xformOp:translate = (-0.15, 0, -0.001)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Cube "HiddenCube" (
+        active = true
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Root/Material3> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double size = 0.2
+        float2 ui:nodegraph:node:pos = (20, 20)
+        int ui:nodegraph:node:stackingOrder = 1
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (0.15, 0, -0.1)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def Material "Material2"
+    {
+        token outputs:mtlx:surface.connect = </Root/Material2/PreviewSurface.outputs:out>
+        token outputs:realitykit:vertex
+        float2 ui:nodegraph:node:pos = (215.75, 104.5)
+        int ui:nodegraph:node:stackingOrder = 1
+        float2 ui:nodegraph:realitykit:subgraphOutputs:pos = (335.25, 100.5)
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "ND_UsdPreviewSurface_surfaceshader"
+            color3f inputs:diffuseColor = (0, 0.97680455, 0) (
+                colorSpace = "srgb_texture"
+            )
+            token outputs:out
+            float2 ui:nodegraph:node:pos = (93.5, 100.5)
+            int ui:nodegraph:node:stackingOrder = 2
+        }
+    }
+
+    def Material "Material3"
+    {
+        token outputs:mtlx:surface.connect = </Root/Material3/PreviewSurface.outputs:out>
+        token outputs:realitykit:vertex
+        float2 ui:nodegraph:node:pos = (215.75, 104.5)
+        int ui:nodegraph:node:stackingOrder = 1
+        string[] ui:nodegraph:realitykit:node:attributesShowingChildren = ["outputs:realitykit:vertex"]
+        float2 ui:nodegraph:realitykit:subgraphOutputs:pos = (385.57422, 154.14844)
+        int ui:nodegraph:realitykit:subgraphOutputs:stackingOrder = 19
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "ND_UsdPreviewSurface_surfaceshader"
+            color3f inputs:diffuseColor = (1, 0.14913142, 0) (
+                colorSpace = "srgb_texture"
+            )
+            float inputs:occlusion = 1
+            float inputs:opacity = 1
+            token outputs:out
+            float2 ui:nodegraph:node:pos = (38.59375, 93.45703)
+            int ui:nodegraph:node:stackingOrder = 24
+            string[] ui:nodegraph:realitykit:node:attributesShowingChildren = ["inputs:ior", "Advanced"]
+        }
+
+        def Shader "PrimvarReader"
+        {
+            uniform token info:id = "ND_UsdPrimvarReader_integer"
+            float2 ui:nodegraph:node:pos = (-316.71902, 101.562065)
+            int ui:nodegraph:node:stackingOrder = 29
+        }
+    }
+
+    def Material "Material1"
+    {
+        token outputs:mtlx:surface.connect = </Root/Material1/PreviewSurface.outputs:out>
+        token outputs:realitykit:vertex
+        float2 ui:nodegraph:realitykit:subgraphOutputs:pos = (335.25, 100.5)
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "ND_UsdPreviewSurface_surfaceshader"
+            color3f inputs:diffuseColor = (0.016804177, 0.198351, 1) (
+                colorSpace = "srgb_texture"
+            )
+            token outputs:out
+            float2 ui:nodegraph:node:pos = (93.5, 100.5)
+            int ui:nodegraph:node:stackingOrder = 1
+        }
+    }
+
+    def Material "WallMaterial1"
+    {
+        token outputs:mtlx:surface.connect = </Root/WallMaterial1/PreviewSurface.outputs:out>
+        token outputs:realitykit:vertex
+        float2 ui:nodegraph:realitykit:subgraphOutputs:pos = (335.25, 100.5)
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "ND_UsdPreviewSurface_surfaceshader"
+            color3f inputs:diffuseColor = (1, 0.2527924, 1) (
+                colorSpace = "srgb_texture"
+            )
+            float inputs:opacity = 0.8
+            token outputs:out
+            float2 ui:nodegraph:node:pos = (93.5, 100.5)
+            int ui:nodegraph:node:stackingOrder = 4
+        }
+    }
+
+    def Material "WallMaterial2"
+    {
+        token outputs:mtlx:surface.connect = </Root/WallMaterial2/PreviewSurface.outputs:out>
+        token outputs:realitykit:vertex
+        float2 ui:nodegraph:node:pos = (215.75, 104.5)
+        int ui:nodegraph:node:stackingOrder = 1
+        float2 ui:nodegraph:realitykit:subgraphOutputs:pos = (335.25, 100.5)
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "ND_UsdPreviewSurface_surfaceshader"
+            color3f inputs:diffuseColor = (0.99942404, 0.9855537, 0) (
+                colorSpace = "srgb_texture"
+            )
+            token outputs:out
+            float2 ui:nodegraph:node:pos = (93.5, 100.5)
+            int ui:nodegraph:node:stackingOrder = 1
+        }
+    }
+
+    def Material "WallMaterial3"
+    {
+        token outputs:mtlx:surface.connect = </Root/WallMaterial3/PreviewSurface.outputs:out>
+        token outputs:realitykit:vertex
+        float2 ui:nodegraph:node:pos = (235.75, 124.5)
+        int ui:nodegraph:node:stackingOrder = 2
+        float2 ui:nodegraph:realitykit:subgraphOutputs:pos = (335.25, 100.5)
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "ND_UsdPreviewSurface_surfaceshader"
+            color3f inputs:diffuseColor = (0, 0.9914394, 1) (
+                colorSpace = "srgb_texture"
+            )
+            float inputs:opacity = 0.5
+            token outputs:out
+            float2 ui:nodegraph:node:pos = (93.5, 100.5)
+            int ui:nodegraph:node:stackingOrder = 4
+        }
+    }
+
+    def Cube "Wall" (
+        active = true
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Root/WallMaterial3> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double size = 1
+        float3 xformOp:scale = (1, 1, 0.01)
+        float3 xformOp:translate = (0.15, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+}
+

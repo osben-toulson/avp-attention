@@ -1,0 +1,398 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "Reality Composer Pro Version 2.0 (448.120.2)"
+    }
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Root"
+{
+    reorder nameChildren = ["Transform", "Floor", "SmoothBlackPULeather", "WallMaterial", "MaterialNonTarget", "MaterialTarget", "Floor_1", "Cube_13", "Cube_14", "Cube_15", "Cube_16"]
+    def Cube "Floor" (
+        active = true
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Root/SmoothBlackPULeather> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double size = 1
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 0.01, 1)
+        float3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def "SmoothBlackPULeather" (
+        active = true
+        references = @Materials/SmoothBlackPULeather.usdz@
+    )
+    {
+    }
+
+    def Material "WallMaterial"
+    {
+        token outputs:mtlx:surface.connect = </Root/WallMaterial/PreviewSurface.outputs:out>
+        token outputs:realitykit:vertex
+        token outputs:surface.connect = </Root/WallMaterial/DefaultSurfaceShader.outputs:surface>
+        float2 ui:nodegraph:realitykit:subgraphOutputs:pos = (177.10793, 96.037186)
+        int ui:nodegraph:realitykit:subgraphOutputs:stackingOrder = 102
+
+        def Shader "DefaultSurfaceShader" (
+            active = false
+        )
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1, 1, 1)
+            float inputs:opacity = 0.4
+            float inputs:roughness = 0.75
+            token outputs:surface
+        }
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "ND_UsdPreviewSurface_surfaceshader"
+            float inputs:clearcoat = 0.1
+            float inputs:clearcoatRoughness = 0
+            color3f inputs:diffuseColor = (0, 0, 0) (
+                colorSpace = "srgb_texture"
+            )
+            float inputs:metallic = 0.1
+            float3 inputs:normal
+            float inputs:opacity.connect = </Root/WallMaterial/Clamp.outputs:out>
+            float inputs:roughness
+            token outputs:out
+            float2 ui:nodegraph:node:pos = (-77.89208, 90.537186)
+            int ui:nodegraph:node:stackingOrder = 114
+            string[] ui:nodegraph:realitykit:node:attributesShowingChildren = ["Advanced"]
+        }
+
+        def Shader "Time"
+        {
+            uniform token info:id = "ND_time_float"
+            float outputs:out
+            float2 ui:nodegraph:node:pos = (-943.3163, 88.87153)
+            int ui:nodegraph:node:stackingOrder = 55
+        }
+
+        def Shader "Step"
+        {
+            uniform token info:id = "ND_realitykit_step_float"
+            float inputs:edge.connect = </Root/WallMaterial/Sin.outputs:out>
+            float inputs:in = 0
+            float inputs:in.connect = None
+            float outputs:out
+            float2 ui:nodegraph:node:pos = (-499.42206, 64.79509)
+            int ui:nodegraph:node:stackingOrder = 56
+        }
+
+        def Shader "Sin"
+        {
+            uniform token info:id = "ND_sin_float"
+            float inputs:in.connect = </Root/WallMaterial/Multiply.outputs:out>
+            float outputs:out
+            float2 ui:nodegraph:node:pos = (-677.4645, 91.15706)
+            int ui:nodegraph:node:stackingOrder = 59
+        }
+
+        def Shader "Multiply"
+        {
+            uniform token info:id = "ND_multiply_float"
+            float inputs:in1.connect = </Root/WallMaterial/Time.outputs:out>
+            float inputs:in2 = 2
+            float outputs:out
+            float2 ui:nodegraph:node:pos = (-770.53674, 96.57443)
+            int ui:nodegraph:node:stackingOrder = 53
+            string[] ui:nodegraph:realitykit:node:attributesShowingChildren = ["inputs:in2"]
+        }
+
+        def Shader "Clamp"
+        {
+            uniform token info:id = "ND_clamp_float"
+            float inputs:high
+            float inputs:in.connect = </Root/WallMaterial/Step.outputs:out>
+            float inputs:low = 0.2
+            float outputs:out
+            float2 ui:nodegraph:node:pos = (-292.77924, 7.653766)
+            int ui:nodegraph:node:stackingOrder = 108
+        }
+    }
+
+    def Material "MaterialNonTarget"
+    {
+        token outputs:mtlx:surface
+        token outputs:realitykit:vertex
+        token outputs:surface.connect = </Root/MaterialNonTarget/DefaultSurfaceShader.outputs:surface>
+
+        def Shader "DefaultSurfaceShader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            float inputs:clearcoat = 0.1
+            float inputs:clearcoatRoughness = 0.1
+            color3f inputs:diffuseColor = (0, 0.9914394, 1) (
+                colorSpace = "srgb_texture"
+            )
+            float inputs:roughness = 0.75
+            token outputs:surface
+        }
+    }
+
+    def Material "MaterialTarget"
+    {
+        token outputs:mtlx:surface
+        token outputs:realitykit:vertex
+        token outputs:surface.connect = </Root/MaterialTarget/DefaultSurfaceShader.outputs:surface>
+        float2 ui:nodegraph:node:pos = (652, 202.75)
+        int ui:nodegraph:node:stackingOrder = 1
+
+        def Shader "DefaultSurfaceShader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            float inputs:clearcoat = 0.1
+            float inputs:clearcoatRoughness = 0.1
+            color3f inputs:diffuseColor = (1, 0.14913142, 0) (
+                colorSpace = "srgb_texture"
+            )
+            color3f inputs:emissiveColor = (0, 0, 0) (
+                colorSpace = "srgb_texture"
+            )
+            float inputs:opacityThreshold = 0.8
+            float inputs:roughness = 0.75
+            token outputs:surface
+        }
+    }
+
+    def Xform "Transform" (
+        active = true
+        customData = {
+            float3 rotationEulerHint = (1.5707964, 0, 0)
+        }
+    )
+    {
+        reorder nameChildren = ["Wall", "Cube_11", "Cube_10", "Cube", "Cube_9", "Cube_12", "Cube_13", "Cube_14", "Cube_15", "Cube_16", "FlickerWall"]
+        quatf xformOp:orient = (0.70710677, 0.70710677, 0, 0)
+        float3 xformOp:translate = (3.8184226e-8, 0.258442, -0.42106342)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def Cube "Cube" (
+            active = true
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                float3 rotationEulerHint = (0, 0, 0)
+            }
+        )
+        {
+            rel material:binding = </Root/MaterialNonTarget> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.1
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 0.1, 1)
+            float3 xformOp:translate = (-0.2, 0.02, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "Cube_9" (
+            active = true
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                float3 rotationEulerHint = (0, 0, 0)
+            }
+        )
+        {
+            rel material:binding = </Root/MaterialNonTarget> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.1
+            float2 ui:nodegraph:node:pos = (20, 20)
+            int ui:nodegraph:node:stackingOrder = 1
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 0.1, 1)
+            float3 xformOp:translate = (0.2, 0.02, -0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "Cube_10" (
+            active = true
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                float3 rotationEulerHint = (0, 0, 0)
+            }
+        )
+        {
+            rel material:binding = </Root/MaterialTarget> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.1
+            float2 ui:nodegraph:node:pos = (40, 40)
+            int ui:nodegraph:node:stackingOrder = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 0.1, 1)
+            float3 xformOp:translate = (-0.2, 0.02, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "Cube_11" (
+            active = true
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                float3 rotationEulerHint = (0, 0, 0)
+            }
+        )
+        {
+            rel material:binding = </Root/MaterialNonTarget> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.1
+            float2 ui:nodegraph:node:pos = (20, 20)
+            int ui:nodegraph:node:stackingOrder = 1
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 0.1, 1)
+            float3 xformOp:translate = (-0.2, 0.02, -0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "Cube_12" (
+            active = true
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                float3 rotationEulerHint = (0, 0, 0)
+            }
+        )
+        {
+            rel material:binding = </Root/MaterialTarget> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.1
+            float2 ui:nodegraph:node:pos = (40, 40)
+            int ui:nodegraph:node:stackingOrder = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 0.1, 1)
+            float3 xformOp:translate = (0.2, 0.02, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "Cube_13" (
+            active = true
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                float3 rotationEulerHint = (0, 0, 0)
+            }
+        )
+        {
+            rel material:binding = </Root/MaterialNonTarget> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.1
+            float2 ui:nodegraph:node:pos = (60, 60)
+            int ui:nodegraph:node:stackingOrder = 3
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 0.1, 1)
+            float3 xformOp:translate = (0.2, 0.02, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "Cube_14" (
+            active = true
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                float3 rotationEulerHint = (0, 0, 0)
+            }
+        )
+        {
+            rel material:binding = </Root/MaterialNonTarget> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.1
+            float2 ui:nodegraph:node:pos = (80, 80)
+            int ui:nodegraph:node:stackingOrder = 4
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 0.1, 1)
+            float3 xformOp:translate = (0, 0.02, -0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "Cube_15" (
+            active = true
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                float3 rotationEulerHint = (0, 0, 0)
+            }
+        )
+        {
+            rel material:binding = </Root/MaterialNonTarget> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.1
+            float2 ui:nodegraph:node:pos = (100, 100)
+            int ui:nodegraph:node:stackingOrder = 5
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 0.1, 1)
+            float3 xformOp:translate = (0, 0.02, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "Wall" (
+            active = true
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                float3 rotationEulerHint = (0, 0, 0)
+            }
+        )
+        {
+            rel material:binding = </Root/SmoothBlackPULeather> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.5
+            float2 ui:nodegraph:node:pos = (20, 20)
+            int ui:nodegraph:node:stackingOrder = 1
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1.5, 0.01, 1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "Cube_16" (
+            active = true
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                float3 rotationEulerHint = (0, 0, 0)
+            }
+        )
+        {
+            rel material:binding = </Root/MaterialNonTarget> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.1
+            float2 ui:nodegraph:node:pos = (120, 120)
+            int ui:nodegraph:node:stackingOrder = 6
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 0.1, 1)
+            float3 xformOp:translate = (0, 0.02, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "FlickerWall" (
+            active = true
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                float3 rotationEulerHint = (0, 0, 0)
+            }
+        )
+        {
+            rel material:binding = </Root/WallMaterial> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 0.5
+            float2 ui:nodegraph:node:pos = (40, 40)
+            int ui:nodegraph:node:stackingOrder = 2
+            quatf xformOp:orient = (1, 7.1949174e-8, 0, 0)
+            float3 xformOp:scale = (1.4999998, 0.009999998, 0.9999999)
+            float3 xformOp:translate = (3.552714e-15, 0.047689233, -0.0000020265581)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+}
+
